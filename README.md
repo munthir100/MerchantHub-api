@@ -1,67 +1,77 @@
-# SaaS API Platform for Merchants
+# MerchantHub API
 
-Welcome to the powerful SaaS API platform for merchants! This Laravel-based project is crafted to empower merchants to effortlessly create and manage their online stores.
+A Laravel REST API that lets merchants manage their online stores, product catalogs, customers, and orders.
 
-## Overview
+## Features
 
-My SaaS API platform is a mid-to-large scale project offering a robust infrastructure for merchants to set up, customize, and manage their stores with ease. With a focus on simplicity and flexibility, merchants can quickly launch their online presence and grow their businesses.
+- **Merchant authentication:** registration, login, and logout, with Laravel Sanctum tokens issued on registration and login.
+- **Catalog management:** create, read, update, and delete products, categories, and brands.
+- **Sales:** manage customers, orders, and coupons.
+- **Store settings:** update store details, social links, countries, and shipping methods, and define store pages.
+- **Reference data:** public endpoints for countries, cities, currencies, languages, statuses, subscription plans, and store themes.
+- **Media:** file attachments through Spatie Media Library.
 
-## Key Features
+## Tech stack
 
-- **Store Creation:** Instantly create a new store with customizable themes and configurations.
-- **Easy Management:** Effortlessly manage products, orders, and customer interactions.
-- **Scalability:** Scale your business seamlessly with my API-driven architecture.
+PHP 8.1+, Laravel 10, Laravel Sanctum, Spatie Media Library, MySQL.
 
-## Requirements
+## Getting started
 
-Make sure you have the following installed:
+**Prerequisites:** Git, PHP 8.1 or later, Composer, and MySQL.
 
-- [Git](https://git-scm.com/)
-- [Composer](https://getcomposer.org/)
-- [PHP 8.1 or higher](https://www.php.net/)
+```bash
+git clone https://github.com/munthir100/MerchantHub-api.git
+cd MerchantHub-api
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-## Getting Started
+Create a MySQL database and set `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env`.
 
-Follow these simple steps to get started with the SaaS API platform:
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/munthir100/MerchantHub-api.git
-   cd MerchantHub-api
-   ```
+Open [http://localhost:8000](http://localhost:8000).
 
-2. **Install Dependencies:**
-   ```bash
-   composer install
-   ```
+## API overview
 
-3. **Copy Environment File:**
-   ```bash
-   cp .env.example .env
-   ```
+Log in with `POST /api/merchant/auth/login` or register with `POST /api/merchant/auth/register`. Send the returned token as `Authorization: Bearer <token>` for authenticated requests.
 
-4. **Configure your Database:**
-   - Open the `.env` file and set your database connection details.
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/subscriptionPlans` | List subscription plans |
+| GET | `/api/storeThemes` | List store themes |
+| GET | `/api/countries`, `/api/cities`, `/api/currencies` | List reference data |
+| Resource | `/api/merchant/products` | Manage products |
+| Resource | `/api/merchant/categories`, `/api/merchant/brands` | Manage categories and brands |
+| Resource | `/api/merchant/customers`, `/api/merchant/orders`, `/api/merchant/coupons` | Manage customers, orders, and coupons |
+| GET / PUT | `/api/merchant/settings/store`, `/api/merchant/settings/store/update` | View and update the store |
+| Resource | `/api/merchant/settings/shippingMethods` | Manage shipping methods |
 
-5. **Run Migrations and Seed Database:**
-   ```bash
-   php artisan migrate --seed
-   ```
+The full route list is available after setup with `php artisan route:list`.
 
-6. **Generate Application Key:**
-   ```bash
-   php artisan key:generate
-   ```
+## Project structure
 
-7. **Run the Application:**
-   ```bash
-   php artisan serve
-   ```
+```text
+.
+├── app/
+│   ├── Http/Controllers/   # Reference data and merchant controllers
+│   ├── Models/             # Merchants, stores, products, orders, and related data
+│   └── Providers/          # Includes registration of merchant API routes
+├── database/
+│   ├── migrations/
+│   └── seeders/            # Reference data and sample merchants
+├── routes/
+│   ├── api.php             # /api
+│   ├── merchant.php        # /api/merchant
+│   └── web.php
+├── stubs/                  # Code generation stubs
+└── tests/
+```
 
-## Note
+## Author
 
-**Note:** This project depends signigicantly on model bindings, traits, and route bindings. Ensure you have good knowlage of this concepts.
-
-## Contact Me
-
-Have questions or suggestions? Feel free to reach out to us at [munthiromer100@gmail.com](mailto:munthiromer100@gmail.com).
+[Monzer Omer](https://github.com/munthir100)
